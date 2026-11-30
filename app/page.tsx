@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { TranscriptForm } from "@/components/TranscriptForm";
 import { SITE_URL } from "@/lib/config";
 
-const title = "TikTok Transcript Generator – Free Video to Text";
+const title = "TikTok Transcript – Free Video to Text Generator";
 const description =
   "Paste a TikTok or Instagram Reels link and get a clean text transcript in seconds. Copy it, or download TXT, SRT, or VTT.";
 
@@ -115,6 +115,13 @@ export default function Home() {
 
         <div id="get-transcript" className="mt-6 sm:mt-8">
           <TranscriptForm />
+          <p className="mt-4 text-sm text-muted">
+            Transcribing a Reel? See our dedicated{" "}
+            <Link href="/instagram-reels-transcript/" className={linkClass}>
+              Instagram Reels transcript
+            </Link>{" "}
+            page for supported Reel URLs, tips, and TXT/SRT/VTT downloads.
+          </p>
         </div>
 
         <article className="mt-16 space-y-14 text-base leading-7 text-muted">

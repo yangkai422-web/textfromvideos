@@ -9,6 +9,14 @@ export function SiteFooter() {
         Free for public TikTok and Instagram Reels videos up to 3 minutes, with a
         daily limit of 3 new transcripts per IP.
       </p>
+      <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Tools">
+        <Link href="/" className={linkClass}>
+          TikTok Transcript
+        </Link>
+        <Link href="/instagram-reels-transcript/" className={linkClass}>
+          Instagram Reels Transcript
+        </Link>
+      </nav>
       <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-2" aria-label="Legal">
         <Link href="/privacy/" className={linkClass}>
           Privacy
