@@ -18,8 +18,8 @@ export default function NotFound() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-5 py-16">
-        <div className="rounded-2xl border border-line bg-card p-6 shadow-sm sm:p-8">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-5 py-16 sm:px-6">
+        <div className="rounded-[10px] border border-line bg-card p-6 sm:p-8">
           <p className="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
             404 · Page Not Found
           </p>
@@ -33,13 +33,13 @@ export default function NotFound() {
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-accent-hover hover:shadow-md"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
             >
               TikTok transcript generator
             </Link>
             <Link
               href="/instagram-reels-transcript/"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-line bg-background px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-line bg-background px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent"
             >
               Instagram Reels transcript
             </Link>

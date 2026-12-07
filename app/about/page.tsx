@@ -45,7 +45,7 @@ export default function AboutPage() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-5 pt-10 pb-20 sm:px-6 sm:pt-14">
         <h1 className="text-4xl font-semibold tracking-tight text-ink">
           About textfromvideos.com
         </h1>

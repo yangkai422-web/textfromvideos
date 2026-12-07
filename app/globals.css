@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f9fa;
-  --foreground: #171717;
+  --background: #f7f6f2;
+  --foreground: #14161a;
   --card: #ffffff;
-  --ink: #111111;
-  --muted: #525866;
-  --line: #e2e8f0;
-  --accent: #0f4c3a;
-  --accent-hover: #0a3629;
-  --danger: #9b1c1c;
+  --ink: #14161a;
+  --muted: #5b6169;
+  --line: #e5e3db;
+  --line-strong: #d0cdc2;
+  --accent: #14532d;
+  --accent-hover: #0f3f22;
+  --accent-soft: #eaf3ed;
+  --lime: #c8f169;
+  --danger: #a61b1b;
+  --danger-soft: #fef2f2;
 }
 
 @theme inline {
@@ -19,14 +23,46 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-lime: var(--lime);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(20, 83, 45, 0.16);
+  color: var(--ink);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

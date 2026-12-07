@@ -13,22 +13,27 @@ type TranscriptFormProps = {
   placeholder?: string;
   emptyError?: string;
   inputLabel?: string;
+  exampleUrl?: string;
+  exampleLabel?: string;
 };
 
 export function TranscriptForm({
   placeholder = "Paste a TikTok or Reels link",
   emptyError = "Paste a TikTok or Instagram Reels URL first.",
   inputLabel = "Video link",
+  exampleUrl = "https://www.tiktok.com/t/ZPLE1vFWb/",
+  exampleLabel = "Try an example link",
 }: TranscriptFormProps = {}) {
   const [url, setUrl] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [progress, setProgress] = useState("Getting your transcript…");
   const [result, setResult] = useState<TranscriptView | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = url.trim();
+  async function submitUrl(rawUrl: string) {
+    const trimmed = rawUrl.trim();
     if (!trimmed) {
       setStatus("error");
       setError(emptyError);
@@ -38,7 +43,7 @@ export function TranscriptForm({
     setStatus("loading");
     setError(null);
     setResult(null);
-    setProgress("Getting your transcript…");
+    setProgress("Fetching captions or transcribing audio…");
     trackEvent("transcribe_start");
 
     const controller = new AbortController();
@@ -53,7 +58,9 @@ export function TranscriptForm({
       });
       const data = (await response.json()) as TranscriptView & ApiError;
       if (!response.ok) {
-        throw new Error(data.error || "Something went wrong while getting this transcript.");
+        throw new Error(
+          data.error || "Something went wrong while getting this transcript.",
+        );
       }
       setResult({
         text: data.text,
@@ -63,7 +70,10 @@ export function TranscriptForm({
         source: data.source,
       });
       setStatus("success");
-      trackEvent("transcribe_success", { source: data.source, lang: data.lang });
+      trackEvent("transcribe_success", {
+        source: data.source,
+        lang: data.lang,
+      });
     } catch (cause) {
       const timedOut =
         cause instanceof DOMException && cause.name === "AbortError";
@@ -80,43 +90,125 @@ export function TranscriptForm({
     }
   }
 
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void submitUrl(url);
+  }
+
+  function onTryExample() {
+    setUrl(exampleUrl);
+    void submitUrl(exampleUrl);
+  }
+
   return (
-    <div className="space-y-5">
-      <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.14)] sm:p-6">
-        <form onSubmit={onSubmit} className="space-y-3">
+    <div className="space-y-8">
+      <div className="mx-auto max-w-2xl">
+        <form onSubmit={onSubmit}>
           <label htmlFor="video-url" className="sr-only">
             {inputLabel}
           </label>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <input
-              id="video-url"
-              name="url"
-              type="url"
-              inputMode="url"
-              autoComplete="off"
-              placeholder={placeholder}
-              value={url}
-              onChange={(event) => setUrl(event.target.value)}
-              className="min-h-[44px] w-full flex-1 rounded-xl border border-line bg-background px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted focus:border-accent focus:bg-card focus:ring-2 focus:ring-accent/20"
-            />
+          <div className="flex flex-col gap-2 rounded-[10px] border border-line-strong bg-card p-1.5 shadow-[0_2px_10px_-4px_rgba(20,22,26,0.08)] transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:flex-row sm:items-center">
+            <div className="relative flex flex-1 items-center">
+              <input
+                id="video-url"
+                name="url"
+                type="url"
+                inputMode="url"
+                autoComplete="off"
+                placeholder={placeholder}
+                value={url}
+                onChange={(event) => {
+                  setUrl(event.target.value);
+                  if (status === "error") {
+                    setStatus("idle");
+                    setError(null);
+                  }
+                }}
+                className="min-h-[46px] w-full rounded-[8px] bg-transparent pr-9 pl-3.5 text-[16px] text-ink outline-none placeholder:text-muted/70"
+              />
+              {url ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUrl("");
+                    setError(null);
+                    if (status === "error") setStatus("idle");
+                  }}
+                  aria-label="Clear link"
+                  className="absolute right-1.5 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] text-muted transition-colors hover:bg-line/70 hover:text-ink"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              ) : null}
+            </div>
+
             <button
               type="submit"
               disabled={status === "loading"}
-              className="min-h-[44px] w-full rounded-xl bg-accent px-6 py-3 text-base font-medium text-white shadow-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-accent-hover hover:shadow-md focus-visible:-translate-y-[1px] focus-visible:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 active:translate-y-0 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0 sm:w-auto sm:min-w-44"
+              className="inline-flex min-h-[46px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-accent px-5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-80 sm:w-auto sm:min-w-[148px]"
             >
-              {status === "loading" ? "Working…" : "Get transcript"}
+              {status === "loading" ? (
+                <>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                    className="animate-spin"
+                  >
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                  </svg>
+                  <span>Working…</span>
+                </>
+              ) : (
+                <span>Get transcript</span>
+              )}
             </button>
           </div>
         </form>
 
+        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[13px] text-muted">
+          <span>3 free new transcripts / IP / UTC day · Up to 3 min</span>
+          <span aria-hidden="true" className="text-line-strong">
+            ·
+          </span>
+          <button
+            type="button"
+            onClick={onTryExample}
+            disabled={status === "loading"}
+            className="cursor-pointer font-medium text-accent underline decoration-accent/45 underline-offset-4 transition-colors hover:text-accent-hover hover:decoration-accent-hover disabled:opacity-60"
+          >
+            {exampleLabel}
+          </button>
+        </div>
+
         {status === "loading" ? (
-          <p className="mt-3 text-sm text-muted" role="status">
+          <p className="mt-3 text-center text-sm text-accent" role="status">
             {progress}
           </p>
         ) : null}
 
         {status === "error" && error ? (
-          <p className="mt-3 text-sm text-danger" role="alert">
+          <p
+            className="mt-3 rounded-[10px] border border-danger/20 bg-danger-soft px-3.5 py-2.5 text-center text-sm text-danger"
+            role="alert"
+          >
             {error}
           </p>
         ) : null}
