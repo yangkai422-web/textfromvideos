@@ -107,7 +107,7 @@ export function TranscriptForm({
           <label htmlFor="video-url" className="sr-only">
             {inputLabel}
           </label>
-          <div className="flex flex-col gap-2 rounded-[10px] border border-line-strong bg-card p-1.5 shadow-[0_2px_10px_-4px_rgba(20,22,26,0.08)] transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-2 rounded-[10px] border border-line-strong bg-card p-2 shadow-[0_2px_10px_-4px_rgba(20,22,26,0.08)] transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 sm:flex-row sm:items-center">
             <div className="relative flex flex-1 items-center">
               <input
                 id="video-url"
@@ -124,7 +124,7 @@ export function TranscriptForm({
                     setError(null);
                   }
                 }}
-                className="min-h-[46px] w-full rounded-[8px] bg-transparent pr-9 pl-3.5 text-[16px] text-ink outline-none placeholder:text-muted/70"
+                className="min-h-[48px] w-full rounded-[8px] bg-transparent pr-9 pl-3.5 text-[16px] text-ink outline-none placeholder:text-muted/70 sm:min-h-[44px]"
               />
               {url ? (
                 <button
@@ -158,7 +158,7 @@ export function TranscriptForm({
             <button
               type="submit"
               disabled={status === "loading"}
-              className="inline-flex min-h-[46px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-accent px-5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-80 sm:w-auto sm:min-w-[148px]"
+              className="inline-flex min-h-[48px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-accent px-5 text-[15px] font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-80 sm:min-h-[44px] sm:w-auto sm:min-w-[148px]"
             >
               {status === "loading" ? (
                 <>

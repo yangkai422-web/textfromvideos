@@ -8,11 +8,11 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line/90">
       <div className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-6">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div className="col-span-2 sm:col-span-1">
             <Link
               href="/"
-              className="inline-flex rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="inline-flex rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <BrandLogo size="sm" showDomain={false} />
             </Link>
@@ -32,31 +32,6 @@ export function SiteFooter() {
               <Link href="/instagram-reels-transcript/" className={linkClass}>
                 Instagram Reels Transcript
               </Link>
-            </nav>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-ink uppercase">
-              Legal
-            </p>
-            <nav className="mt-2.5 flex flex-col gap-2" aria-label="Legal">
-              <Link href="/privacy/" className={linkClass}>
-                Privacy
-              </Link>
-              <Link href="/terms/" className={linkClass}>
-                Terms
-              </Link>
-              <Link href="/about/" className={linkClass}>
-                About
-              </Link>
-            </nav>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-ink uppercase">
-              Directory
-            </p>
-            <nav className="mt-2.5 flex flex-col gap-2" aria-label="Directory">
               <a
                 href="https://aidirs.org/"
                 target="_blank"
@@ -65,6 +40,23 @@ export function SiteFooter() {
               >
                 Featured on AIDirs
               </a>
+            </nav>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold tracking-wider text-ink uppercase">
+              Legal
+            </p>
+            <nav className="mt-2.5 flex flex-col gap-2" aria-label="Legal">
+              <Link href="/about/" className={linkClass}>
+                About
+              </Link>
+              <Link href="/privacy/" className={linkClass}>
+                Privacy
+              </Link>
+              <Link href="/terms/" className={linkClass}>
+                Terms
+              </Link>
             </nav>
           </div>
         </div>

@@ -3,11 +3,16 @@ import { useId } from "react";
 type BrandLogoProps = {
   size?: "sm" | "md";
   showDomain?: boolean;
+  hideTextOnMobile?: boolean;
 };
 
-export function BrandLogo({ size = "md", showDomain = true }: BrandLogoProps) {
+export function BrandLogo({
+  size = "md",
+  showDomain = true,
+  hideTextOnMobile = false,
+}: BrandLogoProps) {
   const gradId = useId();
-  const boxSize = size === "sm" ? 26 : 30;
+  const boxSize = size === "sm" ? 26 : 32;
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -17,7 +22,7 @@ export function BrandLogo({ size = "md", showDomain = true }: BrandLogoProps) {
         viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
-        className="shrink-0 shadow-[0_2px_8px_-2px_rgba(11,62,46,0.35)] rounded-[8px]"
+        className="shrink-0 rounded-[8px] shadow-[0_2px_8px_-2px_rgba(20,83,45,0.32)]"
       >
         <defs>
           <linearGradient
@@ -67,11 +72,11 @@ export function BrandLogo({ size = "md", showDomain = true }: BrandLogoProps) {
         />
       </svg>
       <span
-        className={
+        className={`${hideTextOnMobile ? "hidden sm:inline" : "inline"} ${
           size === "sm"
             ? "text-[14px] font-semibold tracking-[-0.02em] text-ink"
             : "text-[15px] font-semibold tracking-[-0.02em] text-ink"
-        }
+        }`}
       >
         TextFromVideos
         {showDomain ? (

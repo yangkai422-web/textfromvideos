@@ -131,7 +131,7 @@ export function TranscriptResult({
         </div>
 
         <div
-          className="flex items-center gap-1"
+          className="flex items-center gap-1.5"
           role="toolbar"
           aria-label="Transcript actions"
         >
@@ -141,7 +141,7 @@ export function TranscriptResult({
             onClick={onCopy}
             className={
               disabled
-                ? "rounded-[8px] px-2.5 py-1 text-xs font-medium text-muted/55"
+                ? "rounded-[8px] border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted/75"
                 : "cursor-pointer rounded-[8px] bg-accent px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-accent-hover"
             }
           >
@@ -160,7 +160,7 @@ export function TranscriptResult({
             }
             className={
               disabled
-                ? "rounded-[8px] px-2.5 py-1 font-mono text-xs text-muted/55"
+                ? "rounded-[8px] border border-line bg-card px-2.5 py-1 font-mono text-xs font-medium text-muted/75"
                 : "cursor-pointer rounded-[8px] px-2.5 py-1 font-mono text-xs font-medium text-ink transition-colors hover:bg-line/70"
             }
           >
@@ -179,7 +179,7 @@ export function TranscriptResult({
             }
             className={
               disabled
-                ? "rounded-[8px] px-2.5 py-1 font-mono text-xs text-muted/55"
+                ? "rounded-[8px] border border-line bg-card px-2.5 py-1 font-mono text-xs font-medium text-muted/75"
                 : "cursor-pointer rounded-[8px] px-2.5 py-1 font-mono text-xs font-medium text-ink transition-colors hover:bg-line/70"
             }
           >
@@ -198,7 +198,7 @@ export function TranscriptResult({
             }
             className={
               disabled
-                ? "rounded-[8px] px-2.5 py-1 font-mono text-xs text-muted/55"
+                ? "rounded-[8px] border border-line bg-card px-2.5 py-1 font-mono text-xs font-medium text-muted/75"
                 : "cursor-pointer rounded-[8px] px-2.5 py-1 font-mono text-xs font-medium text-ink transition-colors hover:bg-line/70"
             }
           >
@@ -209,19 +209,26 @@ export function TranscriptResult({
 
       {/* Monospace Timestamp + Single-Line Text Rows */}
       {!result ? (
-        <div className="divide-y divide-line/70 px-4 py-1 sm:px-5">
-          <div className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-3 text-[15px] text-muted">
-            <span className="font-mono text-xs text-muted/65 tabular-nums">
-              00:00
-            </span>
-            <span>{emptyLabel}</span>
+        <div>
+          <div className="divide-y divide-line/70 px-4 py-1 sm:px-5">
+            <div className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-3 text-[15px] text-muted">
+              <span className="font-mono text-xs font-medium text-accent/70 tabular-nums">
+                00:00
+              </span>
+              <span>{emptyLabel}</span>
+            </div>
+            <div className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-3 text-[15px] text-muted">
+              <span className="font-mono text-xs font-medium text-accent/70 tabular-nums">
+                00:04
+              </span>
+              <span>
+                Copy plain text or download TXT, SRT, and VTT from the tab bar
+                above.
+              </span>
+            </div>
           </div>
-          <div className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-3 text-[15px] text-muted/50 select-none">
-            <span className="font-mono text-xs tabular-nums">00:04</span>
-            <span>
-              Copy plain text or download TXT, SRT, and VTT from the tab bar
-              above.
-            </span>
+          <div className="border-t border-line/70 bg-background/40 px-4 py-2 text-[13px] text-muted sm:px-5">
+            Run one transcript to unlock export
           </div>
         </div>
       ) : (

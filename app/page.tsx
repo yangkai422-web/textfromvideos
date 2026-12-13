@@ -115,7 +115,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "FAQPage",
-      mainEntity: faq.map((item) => ({
+      mainEntity: [...faq, ...troubleshooting].map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: {
@@ -179,8 +179,8 @@ export default function Home() {
               How to get a TikTok transcript
             </h2>
             <ol className="mt-6 divide-y divide-line border-y border-line">
-              <li className="grid grid-cols-[56px_1fr] items-start gap-4 py-6 sm:grid-cols-[80px_1fr] sm:gap-6">
-                <span className="font-mono text-3xl leading-none font-light text-line-strong tabular-nums sm:text-4xl">
+              <li className="grid grid-cols-[56px_1fr] items-baseline gap-4 py-6 sm:grid-cols-[88px_1fr] sm:gap-6">
+                <span className="font-mono text-4xl leading-none font-light text-accent/40 tabular-nums sm:text-5xl">
                   01
                 </span>
                 <div>
@@ -200,8 +200,8 @@ export default function Home() {
                   </p>
                 </div>
               </li>
-              <li className="grid grid-cols-[56px_1fr] items-start gap-4 py-6 sm:grid-cols-[80px_1fr] sm:gap-6">
-                <span className="font-mono text-3xl leading-none font-light text-line-strong tabular-nums sm:text-4xl">
+              <li className="grid grid-cols-[56px_1fr] items-baseline gap-4 py-6 sm:grid-cols-[88px_1fr] sm:gap-6">
+                <span className="font-mono text-4xl leading-none font-light text-accent/40 tabular-nums sm:text-5xl">
                   02
                 </span>
                 <div>
@@ -215,8 +215,8 @@ export default function Home() {
                   </p>
                 </div>
               </li>
-              <li className="grid grid-cols-[56px_1fr] items-start gap-4 py-6 sm:grid-cols-[80px_1fr] sm:gap-6">
-                <span className="font-mono text-3xl leading-none font-light text-line-strong tabular-nums sm:text-4xl">
+              <li className="grid grid-cols-[56px_1fr] items-baseline gap-4 py-6 sm:grid-cols-[88px_1fr] sm:gap-6">
+                <span className="font-mono text-4xl leading-none font-light text-accent/40 tabular-nums sm:text-5xl">
                   03
                 </span>
                 <div>
