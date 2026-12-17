@@ -153,19 +153,19 @@ export default function Home() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pt-7 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pt-5 pb-16 sm:px-6 sm:pt-8 sm:pb-20">
         {/* 1. Hero Header + Unified Transcript Workspace */}
         <section id="get-transcript">
           <div className="mb-3 sm:mb-5">
-            <h1 className="text-[28px] leading-[1.12] font-bold tracking-[-0.03em] text-ink sm:text-[48px]">
+            <h1 className="text-[30px] leading-[1.2] font-bold tracking-[-0.03em] text-ink md:text-[48px] md:leading-[1.12]">
               Free TikTok Transcript Generator
             </h1>
-            <p className="mt-2 max-w-2xl text-[15px] leading-6 text-muted sm:text-[17px] sm:leading-7">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-6 text-muted sm:text-[17px] sm:leading-7">
               Paste a public TikTok or Instagram Reels link.
             </p>
             <a
               href="#supported-links"
-              className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-semibold text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-h-[28px]"
+              className="mt-2 inline-flex min-h-[36px] items-center rounded-[8px] bg-accent-soft px-3 py-1 text-[14px] font-semibold text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:bg-accent/15 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Supported links &amp; limits
             </a>
@@ -178,8 +178,8 @@ export default function Home() {
           />
         </section>
 
-        <article className="mt-16 space-y-16 text-[16px] leading-[1.7] text-muted sm:mt-20 sm:space-y-20">
-          {/* 2. Three Steps: Large 01 / 02 / 03 visual breakpoints */}
+        <article className="mt-12 space-y-12 text-[16px] leading-[1.7] text-muted">
+          {/* 2. Three Steps: Compact 3-column grid */}
           <section id="how-to" aria-labelledby="how-to-heading">
             <h2
               id="how-to-heading"
@@ -187,57 +187,49 @@ export default function Home() {
             >
               How to get a TikTok transcript
             </h2>
-            <ol className="mt-6 divide-y divide-line border-y border-line">
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  01
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Copy the public video link
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Copy any public TikTok URL (long username URL, share link,
-                    or short tiktok.com/t/ link) or an{" "}
-                    <Link
-                      href="/instagram-reels-transcript/"
-                      className={linkClass}
-                    >
-                      Instagram Reels transcript
-                    </Link>{" "}
-                    link.
-                  </p>
-                </div>
+            <ol className="mt-5 grid grid-cols-1 gap-6 border-y border-line py-6 md:grid-cols-3">
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    01
+                  </span>
+                  <span>Copy the public video link</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  Copy any public TikTok URL (username, share, or short
+                  tiktok.com/t/ link) or an{" "}
+                  <Link
+                    href="/instagram-reels-transcript/"
+                    className={linkClass}
+                  >
+                    Instagram Reels transcript
+                  </Link>{" "}
+                  link.
+                </p>
               </li>
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  02
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Paste it above and submit
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Our converter checks attached captions first and falls back
-                    to Deepgram speech-to-text automatically when a clip has no
-                    captions.
-                  </p>
-                </div>
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    02
+                  </span>
+                  <span>Paste it above and submit</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  We check attached captions first and fall back to Deepgram
+                  speech-to-text automatically when a clip has no captions.
+                </p>
               </li>
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  03
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Copy or export TXT, SRT, and VTT
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Review the timestamped transcript lines right in the
-                    workspace above, copy the clean text, or download TXT, SRT,
-                    or VTT in one click.
-                  </p>
-                </div>
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    03
+                  </span>
+                  <span>Copy or export TXT, SRT, VTT</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  Review timestamped lines in the workspace above, copy clean
+                  text, or download TXT, SRT, or VTT in one click.
+                </p>
               </li>
             </ol>
           </section>
@@ -379,29 +371,36 @@ export default function Home() {
               .
             </p>
 
-            <div className="mt-6 divide-y divide-line border-y border-line">
-              {supportedLinks.map((row) => (
-                <div
-                  key={row.format}
-                  className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[230px_minmax(0,1fr)_auto] sm:items-center sm:gap-5"
-                >
-                  <span className="font-mono text-[13px] font-medium text-ink">
-                    {row.format}
-                  </span>
-                  <span className="text-[14px] leading-6 text-muted">
-                    {row.detail}
-                  </span>
-                  <span
-                    className={
-                      row.supported
-                        ? "w-fit rounded-[8px] bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
-                        : "w-fit rounded-[8px] bg-line/70 px-2.5 py-0.5 text-xs font-medium text-muted"
-                    }
+            <div className="mt-5 border-y border-line">
+              <div className="hidden border-b border-line py-2.5 text-[12px] font-semibold tracking-wide text-muted uppercase sm:grid sm:grid-cols-[230px_minmax(0,1fr)_104px] sm:items-center sm:gap-5">
+                <span>Pattern</span>
+                <span>Notes</span>
+                <span>Status</span>
+              </div>
+              <div className="divide-y divide-line">
+                {supportedLinks.map((row) => (
+                  <div
+                    key={row.format}
+                    className="grid grid-cols-1 gap-1.5 py-3 sm:grid-cols-[230px_minmax(0,1fr)_104px] sm:items-center sm:gap-5"
                   >
-                    {row.supported ? "Supported" : "Not supported"}
-                  </span>
-                </div>
-              ))}
+                    <span className="font-mono text-[12.5px] font-medium text-ink">
+                      {row.format}
+                    </span>
+                    <span className="text-[14px] leading-6 text-muted">
+                      {row.detail}
+                    </span>
+                    <span
+                      className={
+                        row.supported
+                          ? "w-fit rounded-[8px] bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
+                          : "w-fit rounded-[8px] bg-line/70 px-2.5 py-0.5 text-xs font-medium text-muted"
+                      }
+                    >
+                      {row.supported ? "Supported" : "Not supported"}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <p

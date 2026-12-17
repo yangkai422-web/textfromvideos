@@ -124,20 +124,20 @@ export default function InstagramReelsTranscriptPage() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pt-7 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col px-5 pt-5 pb-16 sm:px-6 sm:pt-8 sm:pb-20">
         {/* 1. Hero Header + Unified Transcript Workspace */}
         <section id="get-transcript">
           <div className="mb-3 sm:mb-5">
-            <h1 className="text-[28px] leading-[1.12] font-bold tracking-[-0.03em] text-ink sm:text-[48px]">
+            <h1 className="text-[30px] leading-[1.2] font-bold tracking-[-0.03em] text-ink md:text-[48px] md:leading-[1.12]">
               Instagram Reels Transcript
             </h1>
-            <p className="mt-2 max-w-2xl text-[15px] leading-6 text-muted sm:text-[17px] sm:leading-7">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-6 text-muted sm:text-[17px] sm:leading-7">
               Paste a public Instagram Reels link to get clean text, SRT, or
               VTT.
             </p>
             <a
               href="#reels-links"
-              className="mt-1 inline-flex min-h-[44px] items-center text-[13px] font-semibold text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-h-[28px]"
+              className="mt-2 inline-flex min-h-[36px] items-center rounded-[8px] bg-accent-soft px-3 py-1 text-[14px] font-semibold text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:bg-accent/15 hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Supported links &amp; limits
             </a>
@@ -153,8 +153,8 @@ export default function InstagramReelsTranscriptPage() {
           />
         </section>
 
-        <article className="mt-16 space-y-16 text-[16px] leading-[1.7] text-muted sm:mt-20 sm:space-y-20">
-          {/* 2. Three Steps: Large 01 / 02 / 03 visual breakpoints */}
+        <article className="mt-12 space-y-12 text-[16px] leading-[1.7] text-muted">
+          {/* 2. Three Steps: Compact 3-column grid */}
           <section id="reels-how-to" aria-labelledby="reels-how-to-heading">
             <h2
               id="reels-how-to-heading"
@@ -162,53 +162,46 @@ export default function InstagramReelsTranscriptPage() {
             >
               How to turn an Instagram Reel into text
             </h2>
-            <ol className="mt-6 divide-y divide-line border-y border-line">
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  01
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Copy the single Reel link
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Open the public Reel in the Instagram app or browser and
-                    copy the link to that single video, not a profile or hashtag
-                    feed.
-                  </p>
-                </div>
+            <ol className="mt-5 grid grid-cols-1 gap-6 border-y border-line py-6 md:grid-cols-3">
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    01
+                  </span>
+                  <span>Copy the single Reel link</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  Open the public Reel in the Instagram app or browser and copy
+                  the link to that single video, not a profile or hashtag feed.
+                </p>
               </li>
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  02
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Paste into the form above
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Paste the URL into the{" "}
-                    <a href="#get-transcript" className={linkClass}>
-                      form above
-                    </a>{" "}
-                    and click Get transcript. Captions are extracted first, with
-                    Deepgram speech-to-text fallback when captions are missing.
-                  </p>
-                </div>
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    02
+                  </span>
+                  <span>Paste into the form above</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  Paste the URL into the{" "}
+                  <a href="#get-transcript" className={linkClass}>
+                    form above
+                  </a>{" "}
+                  and click Get transcript. Captions are checked first with
+                  Deepgram fallback.
+                </p>
               </li>
-              <li className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-6">
-                <span className="font-mono text-4xl leading-none font-light text-accent/50 tabular-nums sm:text-5xl">
-                  03
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    Copy or download your files
-                  </h3>
-                  <p className="mt-1.5 text-[16px] leading-[1.65] text-muted">
-                    Review the timestamped lines directly in the workspace above
-                    and export TXT, SRT, or VTT in one click.
-                  </p>
-                </div>
+              <li>
+                <h3 className="flex items-baseline gap-2 text-[16px] font-semibold text-ink">
+                  <span className="font-mono text-[20px] leading-none font-semibold text-accent/70 tabular-nums">
+                    03
+                  </span>
+                  <span>Copy or download files</span>
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-muted">
+                  Review timestamped lines in the workspace above and export
+                  TXT, SRT, or VTT in one click.
+                </p>
               </li>
             </ol>
           </section>
@@ -345,29 +338,36 @@ export default function InstagramReelsTranscriptPage() {
               cache).
             </p>
 
-            <div className="mt-6 divide-y divide-line border-y border-line">
-              {reelsLinks.map((row) => (
-                <div
-                  key={row.format}
-                  className="grid grid-cols-1 gap-1.5 py-3.5 sm:grid-cols-[240px_minmax(0,1fr)_auto] sm:items-center sm:gap-5"
-                >
-                  <span className="font-mono text-[13px] font-medium text-ink">
-                    {row.format}
-                  </span>
-                  <span className="text-[14px] leading-6 text-muted">
-                    {row.detail}
-                  </span>
-                  <span
-                    className={
-                      row.supported
-                        ? "w-fit rounded-[8px] bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
-                        : "w-fit rounded-[8px] bg-line/70 px-2.5 py-0.5 text-xs font-medium text-muted"
-                    }
+            <div className="mt-5 border-y border-line">
+              <div className="hidden border-b border-line py-2.5 text-[12px] font-semibold tracking-wide text-muted uppercase sm:grid sm:grid-cols-[240px_minmax(0,1fr)_104px] sm:items-center sm:gap-5">
+                <span>Pattern</span>
+                <span>Notes</span>
+                <span>Status</span>
+              </div>
+              <div className="divide-y divide-line">
+                {reelsLinks.map((row) => (
+                  <div
+                    key={row.format}
+                    className="grid grid-cols-1 gap-1.5 py-3 sm:grid-cols-[240px_minmax(0,1fr)_104px] sm:items-center sm:gap-5"
                   >
-                    {row.supported ? "Supported" : "Not supported"}
-                  </span>
-                </div>
-              ))}
+                    <span className="font-mono text-[12.5px] font-medium text-ink">
+                      {row.format}
+                    </span>
+                    <span className="text-[14px] leading-6 text-muted">
+                      {row.detail}
+                    </span>
+                    <span
+                      className={
+                        row.supported
+                          ? "w-fit rounded-[8px] bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent"
+                          : "w-fit rounded-[8px] bg-line/70 px-2.5 py-0.5 text-xs font-medium text-muted"
+                      }
+                    >
+                      {row.supported ? "Supported" : "Not supported"}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
