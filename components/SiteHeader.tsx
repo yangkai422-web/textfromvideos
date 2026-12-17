@@ -23,7 +23,10 @@ export function SiteHeader() {
           <BrandLogo hideTextOnMobile />
         </Link>
 
-        <nav aria-label="Primary" className="flex shrink-0 items-center gap-1">
+        <nav
+          aria-label="Primary"
+          className="flex shrink-0 items-center gap-0.5 rounded-full bg-line/60 p-1"
+        >
           {navItems.map((item) => {
             const normalizedPath = pathname.endsWith("/")
               ? pathname
@@ -40,8 +43,8 @@ export function SiteHeader() {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "rounded-[10px] bg-accent-soft px-2.5 py-1.5 text-[13px] font-semibold text-accent transition-colors"
-                    : "rounded-[10px] px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors hover:bg-line/60 hover:text-ink"
+                    ? "rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-accent shadow-[0_1px_2px_rgba(20,22,26,0.08)] transition-colors"
+                    : "rounded-full px-3 py-1 text-[13px] font-medium text-muted transition-colors hover:text-ink"
                 }
               >
                 {item.label}

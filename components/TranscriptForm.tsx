@@ -121,7 +121,7 @@ export function TranscriptForm({
             </h2>
           </div>
 
-          <form onSubmit={onSubmit} className="grid gap-3 p-4">
+          <form onSubmit={onSubmit} className="grid gap-3 p-3.5 sm:p-4">
             <label
               htmlFor="video-url"
               className="text-[13px] font-semibold text-ink"
@@ -227,10 +227,10 @@ export function TranscriptForm({
 
           <p
             id="workspace-limits"
-            className="mt-auto border-t border-line px-4 py-3 text-xs leading-5 text-muted"
+            className="mt-auto border-t border-line px-3.5 py-3 text-xs leading-5 text-muted sm:px-4"
           >
-            Public TikTok &amp; Instagram Reels · Up to 3 minutes per clip
-            <br />3 new transcripts per day per IP · No sign-up
+            Public TikTok &amp; Reels · Up to 3 min
+            <br />3 free per day · No sign-up
           </p>
         </section>
 
